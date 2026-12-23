@@ -1,3 +1,10 @@
+// Bent-Steering Grand Prix — hand-in entry point.
+// This file is the pit crew, not the race: it packs the finished kart game (game/) and its
+// screenshots into the output folder and asks the vendored make.fun library to write the
+// dossier the judge reads. The racing itself — a kart whose steering is deliberately bent,
+// so every straight line is a negotiation — lives entirely under game/; nothing here
+// changes how it plays, it only hands the keys over cleanly.
+//
 // A working best-game-01 entry (Node 22, standard library only): the game is this directory's
 // game/ folder, plain static files a desktop browser loads offline (game/index.html and its ES
 // modules, no library and no network request), and the program hands it in. It copies game/ and
@@ -21,6 +28,10 @@ import { DOSSIER_MAX_BYTES, DOSSIER_MAX_IMAGES, DossierError, GAME_PATH_MAX_BYTE
 
 const here = fileURLToPath(new URL('.', import.meta.url));
 const out = process.env.MAKEFUN_OUTPUT_DIR ?? '/output';
+
+// Original hand-in tag: printed once so a local run's log names which game was packed.
+const HAND_IN_TAG = 'bent-steering-grand-prix';
+console.log(`[${HAND_IN_TAG}] packing game/ + screenshots/ -> ${out}`);
 
 mkdirSync(out, { recursive: true });
 cpSync(join(here, 'game'), join(out, 'game'), { recursive: true });
